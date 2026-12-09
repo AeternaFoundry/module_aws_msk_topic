@@ -7,5 +7,14 @@ resource "aws_msk_topic" "msk_topics" {
   replication_factor = each.value.replication_factor
   configs            = each.value.configs
   region             = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
